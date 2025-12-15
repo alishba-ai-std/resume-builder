@@ -1,0 +1,38 @@
+import { NextRequest, NextResponse } from "next/server";
+import { enhanceResumeContent } from "@/lib/gemini";
+import { AIEnhanceRequest, AIEnhanceResponse } from "@/types";
+
+export async function POST(request: NextRequest) {
+  try {
+    const body: AIEnhanceRequest = await request.json();
+    const { content, type } = body;
+
+    if (!content || !type) {
+      return NextResponse.json(
+        { error: "Content and type are required" },
+        { status: 400 },
+      );
+    }
+
+    if (!["experience", "project", "skill"].includes(type)) {
+      return NextResponse.json(
+        { error: "Invalid type. Must be 'experience', 'project', or 'skill'" },
+        { status: 400 },
+      );
+    }
+
+    const enhanced = await enhanceResumeContent(content, type);
+
+    const response: AIEnhanceResponse = {
+      enhanced: enhanced.trim(),
+    };
+
+    return NextResponse.json(response);
+  } catch (error) {
+    console.error("Error in AI enhance API:", error);
+    return NextResponse.json(
+      { error: "Failed to enhance content" },
+      { status: 500 },
+    );
+  }
+}
