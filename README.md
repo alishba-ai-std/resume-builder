@@ -1,8 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Resume Builder
+
+A production-ready AI-powered resume builder built with Next.js, Firebase, and Gemini AI for a university Final Year Project.
+
+## Features
+
+- 🔐 **Authentication**: Email/Password login with role-based access (User/Admin)
+- 📝 **Resume Builder**: Step-by-step form with real-time validation
+- 🎨 **Multiple Templates**: ATS-friendly resume templates (Modern & Classic)
+- 🤖 **AI Enhancement**: Gemini AI integration for content optimization
+- 💬 **AI Chatbot**: Resume writing assistance
+- 📄 **PDF Export**: Download resumes as perfectly formatted PDFs
+- 💾 **Autosave**: Automatic saving to Firestore
+- 🔄 **Live Preview**: Real-time resume preview as you type
+- 👨‍💼 **Admin Panel**: Manage resume templates
+
+## Tech Stack
+
+- **Frontend**: Next.js 15 (App Router), TypeScript, Tailwind CSS, ShadCN UI
+- **Forms**: React Hook Form + Zod validation
+- **Auth**: Firebase Authentication
+- **Database**: Firebase Firestore
+- **AI**: Google Gemini API
+- **PDF**: html2canvas + jsPDF
+- **State Management**: Zustand
+- **Hosting**: Vercel
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- Firebase account
+- Google Gemini API key
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone <your-repo-url>
+cd resume
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Configure environment variables:
+
+Create a `.env.local` file in the root directory:
+
+```env
+# Firebase Configuration
+NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+
+# Gemini API (Server-side only)
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+4. Set up Firebase:
+   - Create a Firebase project at https://console.firebase.google.com
+   - Enable Authentication (Email/Password)
+   - Create a Firestore database
+   - Deploy the security rules from `firestore.rules`
+
+5. Get Gemini API Key:
+   - Visit https://makersuite.google.com/app/apikey
+   - Create an API key
+
+6. Run the development server:
 
 ```bash
 npm run dev
