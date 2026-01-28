@@ -28,11 +28,22 @@ export async function POST(request: NextRequest) {
     };
 
     return NextResponse.json(response);
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error in AI enhance API:", error);
-    return NextResponse.json(
-      { error: "Failed to enhance content" },
-      { status: 500 },
-    );
+
+    const errorMessage = error?.message || "Unknown error";
+    console.error("Detailed error:", {
+      message: errorMessage,
+      code: error?.code,
+    });
+
+    let userMessage = "Failed to enhance content";
+    if (errorMessage.includes("quota")) {
+      userMessage = "API quota exceeded. Please try again later.";
+    } else if (errorMessage.includes("rate")) {
+      userMessage = "Too many requests. Please wait a moment and try again.";
+    }
+
+    return NextResponse.json({ error: userMessage }, { status: 500 });
   }
 }
