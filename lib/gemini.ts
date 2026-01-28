@@ -1,13 +1,33 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 if (!process.env.GEMINI_API_KEY) {
-  throw new Error("GEMINI_API_KEY is not set in environment variables");
+  console.warn("⚠️  GEMINI_API_KEY is not set. AI features will be disabled.");
 }
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+let genAI: GoogleGenerativeAI | null = null;
+
+if (process.env.GEMINI_API_KEY) {
+  try {
+    genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+  } catch (error) {
+    console.error("Failed to initialize Gemini:", error);
+  }
+}
 
 export const getGeminiModel = () => {
-  return genAI.getGenerativeModel({ model: "gemini-pro" });
+  if (!genAI) {
+    throw new Error("Gemini API is not properly configured");
+  }
+
+  // Using gemini-1.5-flash - the stable FREE tier model
+  // Free tier limits: 15 requests/min, 1 million tokens/min, 1500 requests/day
+  return genAI.getGenerativeModel({
+    model: "gemini-2.5-flash-lite",
+    generationConfig: {
+      temperature: 0.7,
+      maxOutputTokens: 1000,
+    },
+  });
 };
 
 export async function enhanceResumeContent(
@@ -23,12 +43,35 @@ export async function enhanceResumeContent(
   };
 
   try {
+    console.log(`🤖 Enhancing ${type} content...`);
     const result = await model.generateContent(prompts[type]);
     const response = await result.response;
+    console.log(`✅ Successfully enhanced ${type}`);
     return response.text();
-  } catch (error) {
-    console.error("Error enhancing content:", error);
-    throw new Error("Failed to enhance content");
+  } catch (error: any) {
+    console.error(`❌ Error enhancing ${type}:`, error);
+
+    const errorMessage = error?.message || "";
+
+    if (
+      errorMessage.includes("404") ||
+      errorMessage.includes("not found") ||
+      errorMessage.includes("not supported")
+    ) {
+      console.error(
+        "⚠️  Model not available. The API key might not have access to this model.",
+      );
+      throw new Error(
+        "AI enhancement is currently unavailable. Please verify your API configuration.",
+      );
+    }
+
+    console.error("Error details:", {
+      message: error?.message,
+      code: error?.code,
+      status: error?.status,
+    });
+    throw error;
   }
 }
 
@@ -36,18 +79,47 @@ export async function chatWithAI(
   message: string,
   context?: string,
 ): Promise<string> {
-  const model = getGeminiModel();
-
-  const prompt = context
-    ? `You are a professional resume writing assistant. Context: ${context}\n\nUser question: ${message}\n\nProvide helpful, specific advice for improving their resume.`
-    : `You are a professional resume writing assistant. User question: ${message}\n\nProvide helpful, specific advice.`;
-
   try {
+    console.log("🤖 Initializing Gemini model...");
+    const model = getGeminiModel();
+    console.log("✅ Model initialized");
+
+    const prompt = context
+      ? `You are a professional resume writing assistant. Context: ${context}\n\nUser question: ${message}\n\nProvide helpful, specific advice for improving their resume.`
+      : `You are a professional resume writing assistant. User question: ${message}\n\nProvide helpful, specific advice.`;
+
+    console.log("📤 Sending to Gemini API...");
     const result = await model.generateContent(prompt);
+    console.log("📥 Received response from Gemini");
+
     const response = await result.response;
-    return response.text();
-  } catch (error) {
-    console.error("Error chatting with AI:", error);
-    throw new Error("Failed to get AI response");
+    const text = response.text();
+    console.log("✅ Successfully got text from response");
+    return text;
+  } catch (error: any) {
+    console.error("❌ Error in chatWithAI:", error);
+
+    // Provide more specific error information
+    const errorMessage = error?.message || "";
+
+    if (
+      errorMessage.includes("404") ||
+      errorMessage.includes("not found") ||
+      errorMessage.includes("not supported")
+    ) {
+      console.error(
+        "⚠️  Model not available. This usually means the API key doesn't have access to this model.",
+      );
+      throw new Error(
+        "Model not available. Please verify your Gemini API key has access to the required models.",
+      );
+    }
+
+    console.error("Error details:", {
+      message: error?.message,
+      code: error?.code,
+      status: error?.status,
+    });
+    throw error;
   }
 }
