@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       disallow: "/dashboard",
       crawlDelay: 1,
     },
-    sitemap: "https://resumepro.com/sitemap.xml",
+    sitemap: "https://resumex.com/sitemap.xml",
   };
 }

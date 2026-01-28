@@ -14,8 +14,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Resume Builder - Create ATS-Friendly Resumes",
-  description: "Build professional, ATS-friendly resumes with AI assistance",
+  title: "ResumeX - AI Resume Builder | Create ATS-Friendly Resumes",
+  description: "Build professional, ATS-friendly resumes with AI assistance. Free resume templates, real-time preview, and PDF export.",
+  icons: {
+    icon: "/logo.png",
+  },
 };
 
 export default function RootLayout({

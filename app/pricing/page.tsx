@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle, Sparkles, Heart } from "lucide-react";
 
 export const metadata = {
-  title: "Pricing - ResumePro",
+  title: "Pricing - ResumeX",
   description:
     "100% Free resume builder. No credit card required, no hidden fees, no limits.",
 };

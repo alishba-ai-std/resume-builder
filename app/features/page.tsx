@@ -10,8 +10,8 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "Features - ResumePro",
-  description: "Discover all the powerful features of ResumePro. 100% free.",
+  title: "Features - ResumeX",
+  description: "Discover all the powerful features of ResumeX. 100% free.",
 };
 
 export default function Features() {
@@ -98,7 +98,7 @@ export default function Features() {
         <section className="py-16 bg-gray-50">
           <div className="container mx-auto px-4 max-w-4xl">
             <h2 className="text-3xl font-bold mb-12 text-center">
-              Why Choose ResumePro?
+              Why Choose ResumeX?
             </h2>
 
             <div className="space-y-8">
@@ -115,7 +115,7 @@ export default function Features() {
               <div className="bg-white p-8 rounded-lg">
                 <h3 className="text-2xl font-bold mb-4">Proven ATS Success</h3>
                 <p className="text-gray-600 leading-relaxed">
-                  ResumePro resumes are designed and tested to pass Applicant
+                  ResumeX resumes are designed and tested to pass Applicant
                   Tracking Systems. With 85% of resumes being filtered by ATS
                   before humans see them, our optimization gives you a
                   significant advantage.

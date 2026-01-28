@@ -4,9 +4,9 @@ import Link from "next/link";
 import { ArrowRight, Calendar, User } from "lucide-react";
 
 export const metadata = {
-  title: "Blog - ResumePro",
+  title: "Blog - ResumeX",
   description:
-    "Career tips, resume guides, and job search strategies from ResumePro.",
+    "Career tips, resume guides, and job search strategies from ResumeX.",
 };
 
 export default function Blog() {

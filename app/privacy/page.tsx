@@ -2,7 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Privacy Policy - ResumePro",
+  title: "Privacy Policy - ResumeX",
   description: "Read our privacy policy to understand how we handle your data.",
 };
 
@@ -30,8 +30,8 @@ export default function Privacy() {
               <div>
                 <h2 className="text-2xl font-bold mb-4">1. Introduction</h2>
                 <p className="text-gray-600 leading-relaxed">
-                  ResumePro ("Company", "we", "us", or "our") operates the
-                  ResumePro website and application. This Privacy Policy
+                  ResumeX ("Company", "we", "us", or "our") operates the
+                  ResumeX website and application. This Privacy Policy
                   explains our practices regarding the collection, use, and
                   disclosure of information about you.
                 </p>
@@ -141,7 +141,7 @@ export default function Privacy() {
                 <h2 className="text-2xl font-bold mb-4">7. Contact Us</h2>
                 <p className="text-gray-600">
                   If you have questions about this Privacy Policy, please
-                  contact us at privacy@resumepro.com
+                  contact us at privacy@resumex.com
                 </p>
               </div>
             </div>

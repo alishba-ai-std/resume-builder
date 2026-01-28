@@ -4,9 +4,9 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 export const metadata = {
-  title: "About ResumePro - AI Resume Builder",
+  title: "About ResumeX - AI Resume Builder",
   description:
-    "Learn about ResumePro, the AI-powered resume builder helping professionals land their dream jobs.",
+    "Learn about ResumeX, the AI-powered resume builder helping professionals land their dream jobs.",
 };
 
 export default function About() {
@@ -19,7 +19,7 @@ export default function About() {
           <div className="container mx-auto px-4">
             <div className="text-center max-w-3xl mx-auto">
               <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                About ResumePro
+                About ResumeX
               </h1>
               <p className="text-xl text-gray-600">
                 Empowering professionals to create winning resumes with AI
@@ -36,7 +36,7 @@ export default function About() {
               <div>
                 <h2 className="text-3xl font-bold mb-4">Our Mission</h2>
                 <p className="text-gray-600 text-lg leading-relaxed">
-                  ResumePro was created with a simple mission: to democratize
+                  ResumeX was created with a simple mission: to democratize
                   professional resume building. We believe that everyone
                   deserves access to world-class resume tools, regardless of
                   their background or budget. That's why everything we build is
@@ -75,7 +75,7 @@ export default function About() {
               <div>
                 <h2 className="text-3xl font-bold mb-4">Our Solution</h2>
                 <p className="text-gray-600 text-lg leading-relaxed">
-                  ResumePro combines cutting-edge AI technology with
+                  ResumeX combines cutting-edge AI technology with
                   professional design to create the ultimate, free resume
                   building platform. Our AI analyzes industry best practices and
                   helps you craft content that resonates with recruiters and

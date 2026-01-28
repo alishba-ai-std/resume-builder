@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Mail, Phone, MapPin } from "lucide-react";
 
 export const metadata = {
-  title: "Contact ResumePro",
+  title: "Contact ResumeX",
   description: "Get in touch with our support team. We're here to help.",
 };
 
@@ -39,9 +39,9 @@ export default function Contact() {
                   <Mail className="text-blue-600" size={32} />
                 </div>
                 <h3 className="text-lg font-bold mb-2">Email</h3>
-                <p className="text-gray-600 mb-4">support@resumepro.com</p>
+                <p className="text-gray-600 mb-4">support@resumex.com</p>
                 <Button variant="outline" asChild>
-                  <Link href="mailto:support@resumepro.com">Send Email</Link>
+                  <Link href="mailto:support@resumex.com">Send Email</Link>
                 </Button>
               </div>
 

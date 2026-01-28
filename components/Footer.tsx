@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Github, Linkedin, Twitter } from "lucide-react";
 
 export default function Footer() {
@@ -13,7 +14,13 @@ export default function Footer() {
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           {/* Brand */}
           <div>
-            <h3 className="text-white font-bold text-lg mb-4">ResumePro</h3>
+            <Image
+              src="/logo.png"
+              alt="ResumeX Logo"
+              width={120}
+              height={35}
+              className="h-9 w-auto mb-4 brightness-0 invert"
+            />
             <p className="text-sm text-gray-400">
               AI-powered resume builder helping millions create winning resumes.
             </p>
@@ -94,7 +101,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             {/* Copyright */}
             <p className="text-sm text-gray-400">
-              © {currentYear} ResumePro. All rights reserved.
+              © {currentYear} ResumeX. All rights reserved.
             </p>
 
             {/* Social Links */}

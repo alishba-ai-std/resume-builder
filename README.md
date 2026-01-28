@@ -1,6 +1,10 @@
-# AI Resume Builder
+# ResumeX
 
 <div align="center">
+
+<img src="public/logo.png" alt="ResumeX Logo" width="250" />
+
+<br />
 
 ![Next.js](https://img.shields.io/badge/Next.js-16.1.5-black?logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)
