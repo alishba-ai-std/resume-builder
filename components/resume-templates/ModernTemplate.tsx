@@ -18,29 +18,57 @@ export function ModernTemplate({ data }: ModernTemplateProps) {
   return (
     <div
       id="resume-preview"
-      className="bg-white p-8 shadow-lg max-w-[8.5in] mx-auto"
+      style={{
+        backgroundColor: "#ffffff",
+        color: "#111827",
+        padding: "32px",
+        maxWidth: "8.5in",
+        margin: "0 auto",
+        boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+      }}
     >
       {/* Header */}
-      <div className="border-b-4 border-blue-600 pb-4 mb-6">
-        <h1 className="text-4xl font-bold text-gray-900 mb-2">
+      <div
+        style={{
+          borderBottom: "4px solid #2563eb",
+          paddingBottom: "16px",
+          marginBottom: "24px",
+        }}
+      >
+        <h1
+          style={{
+            fontSize: "32px",
+            fontWeight: "bold",
+            color: "#111827",
+            marginBottom: "8px",
+          }}
+        >
           {personalInfo.fullName || "Your Name"}
         </h1>
-        <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "16px",
+            fontSize: "13px",
+            color: "#4b5563",
+          }}
+        >
           {personalInfo.email && (
-            <div className="flex items-center gap-1">
-              <Mail className="h-4 w-4" />
+            <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+              <Mail style={{ width: "16px", height: "16px" }} />
               <span>{personalInfo.email}</span>
             </div>
           )}
           {personalInfo.phone && (
-            <div className="flex items-center gap-1">
-              <Phone className="h-4 w-4" />
+            <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+              <Phone style={{ width: "16px", height: "16px" }} />
               <span>{personalInfo.phone}</span>
             </div>
           )}
           {personalInfo.location && (
-            <div className="flex items-center gap-1">
-              <MapPin className="h-4 w-4" />
+            <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+              <MapPin style={{ width: "16px", height: "16px" }} />
               <span>{personalInfo.location}</span>
             </div>
           )}
@@ -48,27 +76,60 @@ export function ModernTemplate({ data }: ModernTemplateProps) {
         {(personalInfo.linkedIn ||
           personalInfo.github ||
           personalInfo.portfolio) && (
-          <div className="flex flex-wrap gap-4 text-sm text-blue-600 mt-2">
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "16px",
+              fontSize: "13px",
+              color: "#2563eb",
+              marginTop: "8px",
+            }}
+          >
             {personalInfo.linkedIn && (
-              <div className="flex items-center gap-1">
-                <Linkedin className="h-4 w-4" />
-                <span className="truncate max-w-[200px]">
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "4px" }}
+              >
+                <Linkedin style={{ width: "16px", height: "16px" }} />
+                <span
+                  style={{
+                    maxWidth: "200px",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
                   {personalInfo.linkedIn}
                 </span>
               </div>
             )}
             {personalInfo.github && (
-              <div className="flex items-center gap-1">
-                <Github className="h-4 w-4" />
-                <span className="truncate max-w-[200px]">
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "4px" }}
+              >
+                <Github style={{ width: "16px", height: "16px" }} />
+                <span
+                  style={{
+                    maxWidth: "200px",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
                   {personalInfo.github}
                 </span>
               </div>
             )}
             {personalInfo.portfolio && (
-              <div className="flex items-center gap-1">
-                <Globe className="h-4 w-4" />
-                <span className="truncate max-w-[200px]">
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "4px" }}
+              >
+                <Globe style={{ width: "16px", height: "16px" }} />
+                <span
+                  style={{
+                    maxWidth: "200px",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
                   {personalInfo.portfolio}
                 </span>
               </div>
@@ -79,11 +140,20 @@ export function ModernTemplate({ data }: ModernTemplateProps) {
 
       {/* Summary */}
       {personalInfo.summary && (
-        <div className="mb-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-2 border-b-2 border-gray-300 pb-1">
+        <div style={{ marginBottom: "24px" }}>
+          <h2
+            style={{
+              fontSize: "18px",
+              fontWeight: "bold",
+              color: "#111827",
+              marginBottom: "8px",
+              borderBottom: "2px solid #d1d5db",
+              paddingBottom: "4px",
+            }}
+          >
             PROFESSIONAL SUMMARY
           </h2>
-          <p className="text-gray-700 leading-relaxed">
+          <p style={{ color: "#374151", lineHeight: "1.6", fontSize: "14px" }}>
             {personalInfo.summary}
           </p>
         </div>
@@ -91,33 +161,76 @@ export function ModernTemplate({ data }: ModernTemplateProps) {
 
       {/* Experience */}
       {experience.length > 0 && (
-        <div className="mb-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3 border-b-2 border-gray-300 pb-1">
+        <div style={{ marginBottom: "24px" }}>
+          <h2
+            style={{
+              fontSize: "18px",
+              fontWeight: "bold",
+              color: "#111827",
+              marginBottom: "12px",
+              borderBottom: "2px solid #d1d5db",
+              paddingBottom: "4px",
+            }}
+          >
             EXPERIENCE
           </h2>
-          <div className="space-y-4">
+          <div>
             {experience.map((exp) => (
-              <div key={exp.id}>
-                <div className="flex justify-between items-start">
+              <div key={exp.id} style={{ marginBottom: "16px" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                  }}
+                >
                   <div>
-                    <h3 className="font-bold text-lg text-gray-900">
+                    <h3
+                      style={{
+                        fontWeight: "bold",
+                        fontSize: "16px",
+                        color: "#111827",
+                      }}
+                    >
                       {exp.position}
                     </h3>
-                    <p className="text-gray-700">
+                    <p style={{ color: "#374151", fontSize: "14px" }}>
                       {exp.company} • {exp.location}
                     </p>
                   </div>
-                  <span className="text-sm text-gray-600 whitespace-nowrap">
+                  <span
+                    style={{
+                      fontSize: "13px",
+                      color: "#4b5563",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
                     {exp.startDate} - {exp.current ? "Present" : exp.endDate}
                   </span>
                 </div>
-                <ul className="list-disc list-outside ml-5 mt-2 space-y-1">
-                  {exp.achievements.map((achievement, idx) => (
-                    <li key={idx} className="text-gray-700 leading-relaxed">
-                      {achievement}
-                    </li>
-                  ))}
-                </ul>
+                {exp.achievements && exp.achievements.length > 0 && (
+                  <ul
+                    style={{
+                      marginTop: "8px",
+                      marginLeft: "20px",
+                      listStyleType: "disc",
+                    }}
+                  >
+                    {exp.achievements.map((achievement, idx) => (
+                      <li
+                        key={idx}
+                        style={{
+                          color: "#374151",
+                          lineHeight: "1.6",
+                          fontSize: "13px",
+                          marginBottom: "4px",
+                        }}
+                      >
+                        {achievement}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
@@ -126,22 +239,55 @@ export function ModernTemplate({ data }: ModernTemplateProps) {
 
       {/* Education */}
       {education.length > 0 && (
-        <div className="mb-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3 border-b-2 border-gray-300 pb-1">
+        <div style={{ marginBottom: "24px" }}>
+          <h2
+            style={{
+              fontSize: "18px",
+              fontWeight: "bold",
+              color: "#111827",
+              marginBottom: "12px",
+              borderBottom: "2px solid #d1d5db",
+              paddingBottom: "4px",
+            }}
+          >
             EDUCATION
           </h2>
-          <div className="space-y-3">
+          <div>
             {education.map((edu) => (
-              <div key={edu.id}>
-                <div className="flex justify-between items-start">
+              <div key={edu.id} style={{ marginBottom: "12px" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                  }}
+                >
                   <div>
-                    <h3 className="font-bold text-gray-900">
+                    <h3
+                      style={{
+                        fontWeight: "bold",
+                        color: "#111827",
+                        fontSize: "15px",
+                      }}
+                    >
                       {edu.degree} in {edu.fieldOfStudy}
                     </h3>
-                    <p className="text-gray-700">{edu.institution}</p>
-                    {edu.gpa && <p className="text-gray-600">GPA: {edu.gpa}</p>}
+                    <p style={{ color: "#374151", fontSize: "14px" }}>
+                      {edu.institution}
+                    </p>
+                    {edu.gpa && (
+                      <p style={{ color: "#4b5563", fontSize: "13px" }}>
+                        GPA: {edu.gpa}
+                      </p>
+                    )}
                   </div>
-                  <span className="text-sm text-gray-600 whitespace-nowrap">
+                  <span
+                    style={{
+                      fontSize: "13px",
+                      color: "#4b5563",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
                     {edu.startDate} - {edu.endDate}
                   </span>
                 </div>
@@ -153,32 +299,85 @@ export function ModernTemplate({ data }: ModernTemplateProps) {
 
       {/* Projects */}
       {projects.length > 0 && (
-        <div className="mb-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3 border-b-2 border-gray-300 pb-1">
+        <div style={{ marginBottom: "24px" }}>
+          <h2
+            style={{
+              fontSize: "18px",
+              fontWeight: "bold",
+              color: "#111827",
+              marginBottom: "12px",
+              borderBottom: "2px solid #d1d5db",
+              paddingBottom: "4px",
+            }}
+          >
             PROJECTS
           </h2>
-          <div className="space-y-3">
+          <div>
             {projects.map((project) => (
-              <div key={project.id}>
-                <div className="flex justify-between items-start">
-                  <h3 className="font-bold text-gray-900">{project.name}</h3>
-                  <span className="text-sm text-gray-600 whitespace-nowrap">
-                    {project.startDate} - {project.endDate}
-                  </span>
+              <div key={project.id} style={{ marginBottom: "12px" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                  }}
+                >
+                  <h3
+                    style={{
+                      fontWeight: "bold",
+                      color: "#111827",
+                      fontSize: "15px",
+                    }}
+                  >
+                    {project.name}
+                  </h3>
+                  {project.startDate && (
+                    <span
+                      style={{
+                        fontSize: "13px",
+                        color: "#4b5563",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {project.startDate} - {project.endDate}
+                    </span>
+                  )}
                 </div>
-                <p className="text-gray-700 mt-1 leading-relaxed">
+                <p
+                  style={{
+                    color: "#374151",
+                    marginTop: "4px",
+                    lineHeight: "1.6",
+                    fontSize: "13px",
+                  }}
+                >
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-2 mt-2">
-                  {project.technologies.map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                {project.technologies && project.technologies.length > 0 && (
+                  <div
+                    style={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      gap: "8px",
+                      marginTop: "8px",
+                    }}
+                  >
+                    {project.technologies.map((tech, idx) => (
+                      <span
+                        key={idx}
+                        style={{
+                          fontSize: "11px",
+                          padding: "2px 8px",
+                          backgroundColor: "#f3f4f6",
+                          color: "#374151",
+                          borderRadius: "4px",
+                        }}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -187,17 +386,32 @@ export function ModernTemplate({ data }: ModernTemplateProps) {
 
       {/* Skills */}
       {skills.length > 0 && (
-        <div className="mb-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3 border-b-2 border-gray-300 pb-1">
+        <div style={{ marginBottom: "24px" }}>
+          <h2
+            style={{
+              fontSize: "18px",
+              fontWeight: "bold",
+              color: "#111827",
+              marginBottom: "12px",
+              borderBottom: "2px solid #d1d5db",
+              paddingBottom: "4px",
+            }}
+          >
             SKILLS
           </h2>
-          <div className="space-y-2">
+          <div>
             {skills.map((skillCat) => (
-              <div key={skillCat.id}>
-                <span className="font-semibold text-gray-900">
+              <div key={skillCat.id} style={{ marginBottom: "8px" }}>
+                <span
+                  style={{
+                    fontWeight: "600",
+                    color: "#111827",
+                    fontSize: "14px",
+                  }}
+                >
                   {skillCat.category}:{" "}
                 </span>
-                <span className="text-gray-700">
+                <span style={{ color: "#374151", fontSize: "14px" }}>
                   {skillCat.skills.join(", ")}
                 </span>
               </div>
@@ -208,20 +422,55 @@ export function ModernTemplate({ data }: ModernTemplateProps) {
 
       {/* Certifications */}
       {certifications.length > 0 && (
-        <div className="mb-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-3 border-b-2 border-gray-300 pb-1">
+        <div style={{ marginBottom: "24px" }}>
+          <h2
+            style={{
+              fontSize: "18px",
+              fontWeight: "bold",
+              color: "#111827",
+              marginBottom: "12px",
+              borderBottom: "2px solid #d1d5db",
+              paddingBottom: "4px",
+            }}
+          >
             CERTIFICATIONS
           </h2>
-          <div className="space-y-2">
+          <div>
             {certifications.map((cert) => (
-              <div key={cert.id} className="flex justify-between items-start">
+              <div
+                key={cert.id}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "flex-start",
+                  marginBottom: "8px",
+                }}
+              >
                 <div>
-                  <h3 className="font-semibold text-gray-900">{cert.name}</h3>
-                  <p className="text-gray-700">{cert.issuer}</p>
+                  <h3
+                    style={{
+                      fontWeight: "600",
+                      color: "#111827",
+                      fontSize: "14px",
+                    }}
+                  >
+                    {cert.name}
+                  </h3>
+                  <p style={{ color: "#374151", fontSize: "13px" }}>
+                    {cert.issuer}
+                  </p>
                 </div>
-                <span className="text-sm text-gray-600 whitespace-nowrap">
-                  {cert.date}
-                </span>
+                {cert.date && (
+                  <span
+                    style={{
+                      fontSize: "13px",
+                      color: "#4b5563",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {cert.date}
+                  </span>
+                )}
               </div>
             ))}
           </div>
