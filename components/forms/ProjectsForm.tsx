@@ -81,10 +81,17 @@ export function ProjectsForm({
       return;
     }
 
-    setProjectsList([
-      ...projectsList,
-      { ...data, id: `proj_${Date.now()}`, technologies: currentTechs },
-    ]);
+    const newProject: Project = {
+      id: `proj_${Date.now()}`,
+      name: data.name,
+      description: data.description,
+      technologies: currentTechs,
+      link: data.link || "",
+      startDate: data.startDate,
+      endDate: data.endDate,
+    };
+
+    setProjectsList([...projectsList, newProject]);
     reset();
     setCurrentTechs([]);
     setShowForm(false);
@@ -150,12 +157,6 @@ export function ProjectsForm({
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-              <input
-                type="hidden"
-                {...register("id")}
-                value={`proj_${Date.now()}`}
-              />
-
               <div className="space-y-2">
                 <Label htmlFor="name">
                   Project Name <span className="text-red-500">*</span>

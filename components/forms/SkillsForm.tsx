@@ -49,10 +49,13 @@ export function SkillsForm({ defaultValues, onNext, onBack }: SkillsFormProps) {
       return;
     }
 
-    setSkillsList([
-      ...skillsList,
-      { ...data, id: `skill_${Date.now()}`, skills: currentSkills },
-    ]);
+    const newSkillCategory: Skill = {
+      id: `skill_${Date.now()}`,
+      category: data.category,
+      skills: currentSkills,
+    };
+
+    setSkillsList([...skillsList, newSkillCategory]);
     reset();
     setCurrentSkills([]);
     setShowForm(false);
@@ -110,12 +113,6 @@ export function SkillsForm({ defaultValues, onNext, onBack }: SkillsFormProps) {
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-              <input
-                type="hidden"
-                {...register("id")}
-                value={`skill_${Date.now()}`}
-              />
-
               <div className="space-y-2">
                 <Label htmlFor="category">
                   Category <span className="text-red-500">*</span>

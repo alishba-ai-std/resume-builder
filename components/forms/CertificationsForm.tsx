@@ -37,10 +37,16 @@ export function CertificationsForm({
   });
 
   const onSubmit = (data: CertificationFormData) => {
-    setCertificationsList([
-      ...certificationsList,
-      { ...data, id: `cert_${Date.now()}` },
-    ]);
+    const newCertification: Certification = {
+      id: `cert_${Date.now()}`,
+      name: data.name,
+      issuer: data.issuer,
+      date: data.date,
+      expiryDate: data.expiryDate || "",
+      credentialId: data.credentialId || "",
+      link: data.link || "",
+    };
+    setCertificationsList([...certificationsList, newCertification]);
     reset();
     setShowForm(false);
   };
@@ -103,12 +109,6 @@ export function CertificationsForm({
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-              <input
-                type="hidden"
-                {...register("id")}
-                value={`cert_${Date.now()}`}
-              />
-
               <div className="space-y-2">
                 <Label htmlFor="name">
                   Certification Name <span className="text-red-500">*</span>

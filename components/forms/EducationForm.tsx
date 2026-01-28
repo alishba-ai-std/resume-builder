@@ -37,7 +37,17 @@ export function EducationForm({
   });
 
   const onSubmit = (data: EducationFormData) => {
-    setEducationList([...educationList, { ...data, id: `edu_${Date.now()}` }]);
+    const newEducation: Education = {
+      id: `edu_${Date.now()}`,
+      institution: data.institution,
+      degree: data.degree,
+      fieldOfStudy: data.fieldOfStudy,
+      startDate: data.startDate,
+      endDate: data.endDate,
+      gpa: data.gpa || "",
+      achievements: data.achievements || [],
+    };
+    setEducationList([...educationList, newEducation]);
     reset();
     setShowForm(false);
   };
@@ -89,12 +99,6 @@ export function EducationForm({
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-              <input
-                type="hidden"
-                {...register("id")}
-                value={`edu_${Date.now()}`}
-              />
-
               <div className="space-y-2">
                 <Label htmlFor="institution">
                   Institution <span className="text-red-500">*</span>
