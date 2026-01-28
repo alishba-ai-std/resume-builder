@@ -27,22 +27,27 @@ interface ResumeStore {
   setResumeTitle: (title: string) => void;
 
   updatePersonalInfo: (info: PersonalInfo) => void;
+  setEducation: (education: Education[]) => void;
   addEducation: (education: Education) => void;
   updateEducation: (id: string, education: Partial<Education>) => void;
   removeEducation: (id: string) => void;
 
+  setExperience: (experience: Experience[]) => void;
   addExperience: (experience: Experience) => void;
   updateExperience: (id: string, experience: Partial<Experience>) => void;
   removeExperience: (id: string) => void;
 
+  setSkills: (skills: Skill[]) => void;
   addSkill: (skill: Skill) => void;
   updateSkill: (id: string, skill: Partial<Skill>) => void;
   removeSkill: (id: string) => void;
 
+  setProjects: (projects: Project[]) => void;
   addProject: (project: Project) => void;
   updateProject: (id: string, project: Partial<Project>) => void;
   removeProject: (id: string) => void;
 
+  setCertifications: (certifications: Certification[]) => void;
   addCertification: (certification: Certification) => void;
   updateCertification: (
     id: string,
@@ -92,6 +97,11 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
       data: { ...state.data, personalInfo: info },
     })),
 
+  setEducation: (education) =>
+    set((state) => ({
+      data: { ...state.data, education },
+    })),
+
   addEducation: (education) =>
     set((state) => ({
       data: {
@@ -116,6 +126,11 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
         ...state.data,
         education: state.data.education.filter((edu) => edu.id !== id),
       },
+    })),
+
+  setExperience: (experience) =>
+    set((state) => ({
+      data: { ...state.data, experience },
     })),
 
   addExperience: (experience) =>
@@ -144,6 +159,11 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
       },
     })),
 
+  setSkills: (skills) =>
+    set((state) => ({
+      data: { ...state.data, skills },
+    })),
+
   addSkill: (skill) =>
     set((state) => ({
       data: {
@@ -170,6 +190,11 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
       },
     })),
 
+  setProjects: (projects) =>
+    set((state) => ({
+      data: { ...state.data, projects },
+    })),
+
   addProject: (project) =>
     set((state) => ({
       data: {
@@ -194,6 +219,11 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
         ...state.data,
         projects: state.data.projects.filter((proj) => proj.id !== id),
       },
+    })),
+
+  setCertifications: (certifications) =>
+    set((state) => ({
+      data: { ...state.data, certifications },
     })),
 
   addCertification: (certification) =>
@@ -237,12 +267,44 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
       const id = resumeId || `resume_${Date.now()}`;
       const resumeRef = doc(db, "users", userId, "resumes", id);
 
+      // Helper function to remove undefined values recursively
+      const removeUndefined = (
+        obj: Record<string, unknown>,
+      ): Record<string, unknown> => {
+        const result: Record<string, unknown> = {};
+        for (const key in obj) {
+          const value = obj[key];
+          if (value === undefined) {
+            continue; // Skip undefined values
+          } else if (Array.isArray(value)) {
+            result[key] = value.map((item) =>
+              typeof item === "object" && item !== null
+                ? removeUndefined(item as Record<string, unknown>)
+                : item,
+            );
+          } else if (
+            typeof value === "object" &&
+            value !== null &&
+            !(value instanceof Date)
+          ) {
+            result[key] = removeUndefined(value as Record<string, unknown>);
+          } else {
+            result[key] = value;
+          }
+        }
+        return result;
+      };
+
+      const cleanData = removeUndefined(
+        data as unknown as Record<string, unknown>,
+      );
+
       await setDoc(
         resumeRef,
         {
           title: resumeTitle,
           templateId,
-          data,
+          data: cleanData,
           updatedAt: new Date(),
           ...(resumeId ? {} : { createdAt: new Date() }),
         },

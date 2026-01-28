@@ -19,7 +19,7 @@ export const personalInfoSchema = z.object({
 });
 
 export const educationSchema = z.object({
-  id: z.string(),
+  id: z.string().optional(),
   institution: z.string().min(2, "Institution name is required"),
   degree: z.string().min(2, "Degree is required"),
   fieldOfStudy: z.string().min(2, "Field of study is required"),
@@ -41,23 +41,23 @@ export const experienceSchema = z.object({
 });
 
 export const skillSchema = z.object({
-  id: z.string(),
+  id: z.string().optional(),
   category: z.string().min(2, "Category is required"),
-  skills: z.array(z.string()).min(1, "Add at least one skill"),
+  skills: z.array(z.string()).optional(),
 });
 
 export const projectSchema = z.object({
-  id: z.string(),
+  id: z.string().optional(),
   name: z.string().min(2, "Project name is required"),
   description: z.string().min(10, "Description must be at least 10 characters"),
-  technologies: z.array(z.string()).min(1, "Add at least one technology"),
+  technologies: z.array(z.string()).optional(),
   link: z.string().url("Invalid URL").optional().or(z.literal("")),
   startDate: z.string().min(1, "Start date is required"),
   endDate: z.string().min(1, "End date is required"),
 });
 
 export const certificationSchema = z.object({
-  id: z.string(),
+  id: z.string().optional(),
   name: z.string().min(2, "Certification name is required"),
   issuer: z.string().min(2, "Issuer is required"),
   date: z.string().min(1, "Date is required"),
