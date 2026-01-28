@@ -24,22 +24,36 @@ export default function DashboardPage() {
   const router = useRouter();
   const [resumes, setResumes] = useState<Resume[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (user) {
-      fetchResumes();
+      // Network should already be enabled from firebase.ts
+      // Add a small delay to ensure Firestore connection is established
+      const timer = setTimeout(() => fetchResumes(), 200);
+      return () => clearTimeout(timer);
     }
   }, [user]);
 
-  const fetchResumes = async () => {
+  const fetchResumes = async (retryCount = 0) => {
     if (!user) return;
 
     try {
+      setError(null);
       const resumesRef = collection(db, "users", user.uid, "resumes");
       const q = query(resumesRef);
-      const querySnapshot = await getDocs(q);
 
-      const resumesData = querySnapshot.docs.map((doc) => ({
+      // Use Promise.race to add a timeout
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Request timeout")), 10000),
+      );
+
+      const querySnapshot = await Promise.race([
+        getDocs(q),
+        timeoutPromise as any,
+      ]);
+
+      const resumesData = (querySnapshot as any).docs.map((doc: any) => ({
         id: doc.id,
         ...doc.data(),
         createdAt: doc.data().createdAt?.toDate(),
@@ -47,9 +61,35 @@ export default function DashboardPage() {
       })) as Resume[];
 
       setResumes(resumesData);
-    } catch (error) {
+      setLoading(false);
+    } catch (error: any) {
       console.error("Error fetching resumes:", error);
-    } finally {
+
+      // Determine error type
+      const isNetworkError =
+        error?.message?.includes("offline") ||
+        error?.message?.includes("timeout") ||
+        error?.message?.includes("Failed to get document") ||
+        error?.code === "unavailable";
+
+      // Retry with exponential backoff for network errors
+      if (isNetworkError && retryCount < 3) {
+        const delay = 500 * Math.pow(2, retryCount); // 500ms, 1s, 2s
+        console.log(
+          `Network error detected. Retrying in ${delay}ms (attempt ${retryCount + 1}/3)...`,
+        );
+        setTimeout(() => fetchResumes(retryCount + 1), delay);
+        return;
+      }
+
+      // Set user-friendly error message
+      if (isNetworkError) {
+        setError(
+          "Connection issue - Please check your internet and refresh the page.",
+        );
+      } else {
+        setError("Failed to load resumes. Please refresh the page.");
+      }
       setLoading(false);
     }
   };
@@ -108,6 +148,12 @@ export default function DashboardPage() {
               </Link>
             </Button>
           </div>
+
+          {error && (
+            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
+              {error}
+            </div>
+          )}
 
           {loading ? (
             <div className="flex items-center justify-center py-12">

@@ -42,9 +42,13 @@ export default function SignupPage() {
     setLoading(true);
 
     try {
+      // signUp now returns both user and role, avoiding extra fetch
       await signUp(email, password, "user");
+      // Small delay to ensure auth state is propagated and data is written
+      await new Promise((resolve) => setTimeout(resolve, 500));
       router.push("/dashboard");
     } catch (err: any) {
+      console.error("Signup error:", err);
       setError(err.message || "Failed to create account");
     } finally {
       setLoading(false);

@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { User, onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/lib/firebase";
+import { addListenerErrorHandler } from "@/lib/firebase";
 import { getUserRole, UserRole } from "@/lib/auth";
 
 interface AuthContextType {
@@ -23,14 +24,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Initialize network error handlers on first mount
+    addListenerErrorHandler();
+
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setUser(user);
 
       if (user) {
-        const userRole = await getUserRole(user.uid);
-        setRole(userRole);
+        // Fetch user role from cache or Firestore
+        try {
+          const userRole = await getUserRole(user.uid);
+          setRole(userRole);
+        } catch (error) {
+          console.error("Error fetching user role:", error);
+          setRole("user"); // Default to user role if fetch fails
+        }
       } else {
+        // Clear role and cache on logout
         setRole(null);
+        if (typeof window !== "undefined") {
+          const keys = Object.keys(localStorage);
+          keys.forEach((key) => {
+            if (key.startsWith("user_role_")) {
+              localStorage.removeItem(key);
+            }
+          });
+        }
       }
 
       setLoading(false);
