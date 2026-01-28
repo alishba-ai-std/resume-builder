@@ -20,8 +20,12 @@ service cloud.firestore {
     
     // Users collection
     match /users/{userId} {
-      // Users can only read/write their own data
-      allow read, write: if isOwner(userId);
+      // Allow create for new user signup (authenticated users creating their own document)
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      
+      // Allow read/write only for the user's own data (after creation)
+      allow read: if isOwner(userId);
+      allow write: if isOwner(userId);
       
       // Resumes subcollection
       match /resumes/{resumeId} {
