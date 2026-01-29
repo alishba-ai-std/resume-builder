@@ -48,7 +48,19 @@ export default function SignupPage() {
       router.push("/dashboard");
     } catch (err: any) {
       console.error("Signup error:", err);
-      setError(err.message || "Failed to create account");
+      let errorMessage = "Failed to create account. Please try again.";
+
+      if (err.code === 'auth/email-already-in-use') {
+        errorMessage = "An account with this email already exists.";
+      } else if (err.code === 'auth/invalid-email') {
+        errorMessage = "Please enter a valid email address.";
+      } else if (err.code === 'auth/weak-password') {
+        errorMessage = "Password should be at least 6 characters.";
+      } else if (err.message) {
+        errorMessage = err.message;
+      }
+
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }

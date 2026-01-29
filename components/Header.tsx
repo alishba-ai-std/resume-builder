@@ -4,12 +4,25 @@ import Link from "next/link";
 import Image from "next/image";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, LogOut } from "lucide-react";
 import { useState } from "react";
+import { logout } from "@/lib/auth";
+import { useRouter } from "next/navigation";
 
 export default function Header() {
   const { user } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      router.push("/");
+      setIsOpen(false);
+    } catch (error) {
+      console.error("Logout failed", error);
+    }
+  };
 
   const navLinks = [
     { name: "Resume Builder", href: "/resume-builder" },
@@ -54,8 +67,14 @@ export default function Header() {
           {/* Right Action Buttons */}
           <div className="hidden lg:flex items-center gap-4">
             {user ? (
-              <Button asChild variant="outline" size="sm" className="border-slate-200 hover:bg-slate-50 font-bold px-6 h-11 rounded-full">
-                <Link href="/dashboard">My Account</Link>
+               <Button 
+                variant="outline" 
+                size="sm" 
+                className="border-slate-200 hover:bg-slate-50 font-bold px-6 h-11 rounded-full text-slate-700" 
+                onClick={handleLogout}
+               >
+                <LogOut className="mr-2 h-4 w-4" />
+                Logout
               </Button>
             ) : (
               <Link 
@@ -65,9 +84,11 @@ export default function Header() {
                 Log In
               </Link>
             )}
-            <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-200 font-bold px-8 h-12 rounded-full hidden xl:flex">
-              <Link href="/auth/signup">Free Signup</Link>
-            </Button>
+            {!user && (
+              <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-200 font-bold px-8 h-12 rounded-full hidden xl:flex">
+                <Link href="/auth/signup">Free Signup</Link>
+              </Button>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -95,8 +116,9 @@ export default function Header() {
             ))}
             <div className="pt-6 border-t border-slate-100 px-4 flex flex-col gap-4">
               {user ? (
-                <Button asChild className="w-full bg-blue-600 h-12 rounded-full font-bold">
-                  <Link href="/dashboard" onClick={() => setIsOpen(false)}>My Account</Link>
+                <Button className="w-full bg-slate-100 text-slate-700 hover:bg-slate-200 h-12 rounded-full font-bold" onClick={handleLogout}>
+                   <LogOut className="mr-2 h-4 w-4" />
+                   Logout
                 </Button>
               ) : (
                 <>

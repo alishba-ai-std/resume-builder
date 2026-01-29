@@ -1,15 +1,15 @@
 "use client";
+// Force refresh: 2026-01-30T03:13:00Z
+
 
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { 
   Zap, 
-  Users, 
   Star, 
   ArrowRight, 
   ShieldCheck, 
@@ -24,13 +24,7 @@ export default function Home() {
   const router = useRouter();
 
   // Removed automatic redirect to dashboard to allow logged-in users to view the homepage
-  /*
-  useEffect(() => {
-    if (!loading && user) {
-      router.push("/dashboard");
-    }
-  }, [user, loading, router]);
-  */
+
 
   if (loading) {
     return (
@@ -150,9 +144,19 @@ export default function Home() {
             </p>
           </div>
           <div className="flex gap-8 px-4 overflow-x-auto pb-12 snap-x no-scrollbar">
-             {[1,2,3,4,5,6].map(i => (
-               <div key={i} className="flex-none w-64 md:w-80 h-[400px] md:h-[500px] bg-slate-100 rounded-2xl overflow-hidden shadow-lg border border-slate-200 snap-center hover:scale-105 transition-transform duration-500 cursor-pointer">
-                  <img src={`https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=2070&auto=format&fit=crop&sig=${i}`} className="w-full h-full object-cover" alt="Resume Template" />
+             {[
+               { img: "/images/templates/professional.png", name: "Professional" },
+               { img: "/images/templates/modern.png", name: "Modern" },
+               { img: "/images/templates/creative.png", name: "Creative" },
+               { img: "/images/templates/professional.png", name: "Executive" },
+               { img: "/images/templates/modern.png", name: "Tech" },
+               { img: "/images/templates/creative.png", name: "Portfolio" }
+             ].map((t, i) => (
+               <div key={i} className="flex-none w-64 md:w-80 h-[400px] md:h-[500px] bg-slate-100 rounded-2xl overflow-hidden shadow-lg border border-slate-200 snap-center hover:scale-105 transition-transform duration-500 cursor-pointer group">
+                  <img src={t.img} className="w-full h-full object-cover object-top hover:object-center transition-all duration-1000" alt={`${t.name} Resume Template`} />
+                  <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
+                    <p className="text-white font-bold text-center translate-y-4 group-hover:translate-y-0 transition-transform">{t.name}</p>
+                  </div>
                </div>
              ))}
           </div>
@@ -230,19 +234,17 @@ export default function Home() {
               </div>
               <div className="grid md:grid-cols-3 gap-8">
                  {[
-                   { name: "John Doe", text: "I landed my dream job at Google thanks to this resume builder. It's incredibly easy to use and looks professional.", role: "Software Engineer" },
-                   { name: "Jane Smith", text: "The templates are amazing. I was able to customize it exactly how I wanted and got 3 interviews in one week.", role: "Marketing specialist" },
-                   { name: "Emily White", text: "This is hands down the best resume builder available. The AI suggestions were a game changer for me!", role: "Product designer" }
+                   { name: "John Doe", text: "I landed my dream job at Google thanks to this resume builder. It's incredibly easy to use and looks professional.", role: "Software Engineer", img: "https://i.pravatar.cc/150?u=john" },
+                   { name: "Sarah Smith", text: "The templates are amazing. I was able to customize it exactly how I wanted and got 3 interviews in one week.", role: "Marketing Specialist", img: "https://i.pravatar.cc/150?u=sarah" },
+                   { name: "Emily White", text: "This is hands down the best resume builder available. The AI suggestions were a game changer for me!", role: "Product Designer", img: "https://i.pravatar.cc/150?u=emily" }
                  ].map((t, i) => (
-                   <div key={i} className="bg-slate-50 p-8 rounded-3xl border border-slate-100 space-y-4">
-                      <p className="text-slate-600 font-medium italic">"{t.text}"</p>
-                      <div className="flex items-center gap-4">
-                         <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">
-                            {t.name.charAt(0)}
-                         </div>
+                   <div key={i} className="bg-slate-50 p-8 rounded-3xl border border-slate-100 space-y-4 hover:shadow-lg transition-shadow">
+                      <p className="text-slate-600 font-medium italic leading-relaxed">"{t.text}"</p>
+                      <div className="flex items-center gap-4 pt-2">
+                         <img src={t.img} alt={t.name} className="w-12 h-12 rounded-full border-2 border-white shadow-sm" />
                          <div>
                             <div className="font-black text-slate-900">{t.name}</div>
-                            <div className="text-xs text-slate-500 font-bold uppercase">{t.role}</div>
+                            <div className="text-xs text-blue-600 font-bold uppercase tracking-wider">{t.role}</div>
                          </div>
                       </div>
                    </div>

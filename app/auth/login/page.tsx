@@ -34,7 +34,20 @@ export default function LoginPage() {
       await signIn(email, password);
       router.push("/dashboard");
     } catch (err: any) {
-      setError(err.message || "Failed to login");
+      console.error(err);
+      let errorMessage = "Failed to login. Please try again.";
+      
+      // Map Firebase error codes to friendly messages
+      if (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password') {
+        errorMessage = "Invalid email or password. Please check your credentials.";
+      } else if (err.code === 'auth/too-many-requests') {
+        errorMessage = "Too many failed attempts. Please try again later.";
+      } else if (err.message) {
+        // Fallback to error message if code isn't standard
+        errorMessage = err.message;
+      }
+      
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }

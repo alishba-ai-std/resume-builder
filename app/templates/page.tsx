@@ -9,47 +9,48 @@ import { Search, Layout, Sparkles, ArrowRight } from "lucide-react";
 export default function TemplatesPage() {
   const categories = ["All", "Professional", "Modern", "Creative", "Minimalist", "Classic"];
   
+
   const templates = [
     {
       id: "professional",
       name: "Executive Professional",
       description: "Clean, organized layout perfect for corporate roles.",
-      image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=2070&auto=format&fit=crop",
+      image: "/images/templates/professional.png",
       tag: "Recruiter's Choice"
     },
     {
       id: "modern",
       name: "Modern Tech",
       description: "Bold typography and tech-forward design elements.",
-      image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=2070&auto=format&fit=crop",
+      image: "/images/templates/modern.png",
       tag: "Trending"
     },
     {
       id: "creative",
       name: "Creative Portfolio",
       description: "Dynamic layout for designers and creative thinkers.",
-      image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=2070&auto=format&fit=crop",
+      image: "/images/templates/creative.png",
       tag: "Best for Designers"
     },
     {
       id: "minimalist",
       name: "Simple Minimal",
       description: "Focus purely on content with zero distractions.",
-      image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=2070&auto=format&fit=crop",
+      image: "/images/templates/professional.png", // Reusing professional for minimal for now
       tag: "Global Standard"
     },
     {
       id: "classic",
       name: "Harvard Classic",
       description: "Traditional academic format that never goes out of style.",
-      image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=2070&auto=format&fit=crop",
+      image: "/images/templates/professional.png",
       tag: "Academic"
     },
     {
       id: "executive",
       name: "Senior Management",
       description: "Complex layout showing 10+ years of experience elegantly.",
-      image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=2070&auto=format&fit=crop",
+      image: "/images/templates/modern.png",
       tag: "Premium"
     }
   ];
