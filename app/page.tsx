@@ -152,9 +152,9 @@ export default function Home() {
                { img: "/images/templates/modern.png", name: "Tech" },
                { img: "/images/templates/creative.png", name: "Portfolio" }
              ].map((t, i) => (
-               <div key={i} className="flex-none w-64 md:w-80 h-[400px] md:h-[500px] bg-slate-100 rounded-2xl overflow-hidden shadow-lg border border-slate-200 snap-center hover:scale-105 transition-transform duration-500 cursor-pointer group">
+               <div key={i} className="relative flex-none w-64 md:w-80 h-[400px] md:h-[500px] bg-slate-100 rounded-2xl overflow-hidden shadow-lg border border-slate-200 snap-center hover:scale-105 transition-transform duration-500 cursor-pointer group">
                   <img src={t.img} className="w-full h-full object-cover object-top hover:object-center transition-all duration-1000" alt={`${t.name} Resume Template`} />
-                  <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
+                  <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent pt-12">
                     <p className="text-white font-bold text-center translate-y-4 group-hover:translate-y-0 transition-transform">{t.name}</p>
                   </div>
                </div>
